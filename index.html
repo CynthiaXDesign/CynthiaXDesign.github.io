@@ -12,29 +12,6 @@ article,.essay{max-width:690px;margin:0 auto 100px}article h1,.essay h1{font-siz
 @media(max-width:365px){nav a{padding:6px 5px;gap:3px}.ruler{padding-left:54px}.slot{width:calc(100% - 107px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* Home project ruler */
-.timebox{--rail:clamp(150px,19vw,272px);position:absolute;right:max(1.6vw,calc(50vw - 676px));left:calc(50% + min(6.23vw,63.56px));top:0;height:100dvh;min-height:470px;overflow:clip;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pinch-zoom}
-.timebox .ruler{width:auto;max-width:none;margin:0;padding:0 0 0 70px;will-change:transform}
-.timebox .slot{width:min(208px,calc(100% - var(--rail) - 134px))}
-.timebox .tip{display:none}
-.timebox .folder{touch-action:pinch-zoom}
-.timebox img,.timebox a{-webkit-user-drag:none}
-.timebox.dragging,.timebox.dragging *{cursor:grabbing!important}
-.timebox.dragging .paper,.timebox.dragging .front{transition:none}
-.timebox.dragging .folder{pointer-events:none}
-.indicator{position:absolute;right:0;top:0;width:var(--rail);height:0;will-change:transform}
-.handle{position:absolute;top:-23px;width:100%;height:46px;display:grid;place-items:center;cursor:grab;touch-action:none;outline-offset:-5px}
-.handle:before{content:"";width:100%;height:15px;border-inline:1px solid #abaeb5;background:linear-gradient(#abaeb5,#abaeb5) center/100% 1px no-repeat;box-sizing:border-box}
-.handle:after{content:"";position:absolute;width:46px;height:10px;border:1px solid #a6a8ad;background:white;border-radius:20px;box-shadow:0 1px 3px #0001;transition:background .15s}
-.handle:hover:after,.dragging .handle:after{background:#eceef1}
-.casejump{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);max-width:100%;display:flex;gap:6px;align-items:center;border:1px solid #dedee1;border-radius:24px;padding:4px 9px;background:white;font-size:14px;white-space:nowrap;line-height:1.4;box-shadow:0 1px 2px #00000008}
-.casejump:before{content:"";width:11px;height:11px;border-radius:50%;flex:none;background:linear-gradient(#fff6,#0001),var(--dot)}
-.casejump span{overflow:hidden;text-overflow:ellipsis}
-.casejump:hover{text-decoration:none;border-color:#aaa}
-@media(min-width:801px) and (max-width:1090px){.timebox{left:49%;--rail:17vw}.timebox .ruler{padding-left:60px}.casejump{font-size:12px}}
-@media(max-width:800px){.timebox{position:relative;inset:auto;height:76dvh;max-height:710px;--rail:clamp(83px,28vw,180px);touch-action:pan-y pinch-zoom}.timebox .ruler{padding-left:54px}.timebox .slot{width:calc(100% - var(--rail) - 108px)}.timebox .folder{left:100%;width:108px;touch-action:pinch-zoom}.timebox .slot{touch-action:pinch-zoom}.casejump{font-size:12px;padding:4px 6px;gap:3px}.casejump span{display:none}.casejump:after{content:"查看"}.handle{height:54px;top:-27px}}
-@media(max-width:370px){.timebox .slot{width:calc(100% - var(--rail) - 95px)}.timebox .folder{width:95px}}
-
 body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:0}
 .bio p,.essay p,article p{line-height:1.86}
 .bio h1,.essay h1,article h1{letter-spacing:0}
@@ -68,8 +45,44 @@ nav a.active{color:#171719;font-weight:550}
 .catalog{border-top:1px solid #ececef;margin-top:40px;padding:32px 0 96px}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 24px;margin-top:22px}
 @media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 15px}.strip{--card:min(74vw,350px)}}
-@media(max-width:540px){.tiles .piece small{font-size:12px}.tiles .piece strong{font-size:15px}.framehead h1,.catalog h2{font-size:20px}.framehead button{width:36px;height:36px;margin-left:4px}nav a:first-child{padding:6px 7px}.framehead small{font-size:12px}.casejump:after{content:"查看"}.catalog{margin-top:22px;padding-top:24px}}
+@media(max-width:540px){.tiles .piece small{font-size:12px}.tiles .piece strong{font-size:15px}.framehead h1,.catalog h2{font-size:20px}.framehead button{width:36px;height:36px;margin-left:4px}nav a:first-child{padding:6px 7px}.framehead small{font-size:12px}.catalog{margin-top:22px;padding-top:24px}}
 @media(prefers-reduced-motion:reduce){.piece:hover img{transform:none}}
+
+/* Home */
+body:has(.intro) nav{padding-block:clamp(24px,5vh,58px) clamp(32px,5vh,62px)}
+.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:6%;align-items:center}
+.intro .bio{position:static;max-width:435px;padding:0;letter-spacing:-.012em}
+.intro .bio p{line-height:1.6;margin:0 0 12px}
+.intro .avatar{width:56px;height:56px;margin:0}
+.hello{display:flex;gap:16px;align-items:center;margin-bottom:21px}
+.hello h1{margin:0;font-size:24px;letter-spacing:-.035em}
+.hello h1 span{font-size:20px}
+.intro .social{margin-top:20px;gap:16px}
+.desk{width:min(100%,400px);aspect-ratio:400/360;position:relative;margin:0 auto;touch-action:pan-y;isolation:isolate}
+.desk:before{content:"";position:absolute;left:15%;top:5.5556%;width:67.5%;height:66.6667%;background:linear-gradient(#a4cddd,#e4f0f2);outline:4px solid #191919;z-index:-1}
+.desk canvas{position:absolute;display:block;inset:0;width:100%!important;height:100%!important}
+.desk img{position:absolute;z-index:1;bottom:5.5556%;left:0;width:87.5%;height:auto;pointer-events:none}
+.history{margin:clamp(36px,6vh,72px) 0 50px}
+.history .framehead{width:100%;margin-bottom:14px}
+.history .framehead h2{font-size:17px;font-weight:570;letter-spacing:-.025em;margin:0}
+.history .framehead button{height:34px;width:34px}
+.history .strip{padding:0;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
+.history .era{position:relative;flex:0 0 20%;height:210px;text-align:center;min-width:0}
+.era time{display:block;line-height:26px;color:#77777f;font-size:13px;font-variant-numeric:tabular-nums}
+.era:before{content:"";position:absolute;top:33px;inset-inline:0;height:14px;border-top:1px solid #d7d7db;background:repeating-linear-gradient(90deg,#d7d7db 0 1px,transparent 1px 12.5%) top left/100% 8px no-repeat}
+.era:after{content:"";position:absolute;left:50%;top:33px;height:40px;width:1px;background:var(--c)}
+.era .folder{position:absolute;top:94px;left:0;width:100%;gap:12px;cursor:pointer;padding:0 5px;font-size:14px;line-height:1.28;font-weight:500}
+.era .folder:before{content:"";position:absolute;top:-24px;left:calc(50% - 3px);width:7px;height:7px;border-radius:50%;background:var(--c)}
+.era .file{width:73px;height:65px}
+.era .folder:focus-visible{outline-offset:-1px}
+.era:has(.folder:hover) time,.era:has(.folder:focus-visible) time{color:#171717}
+.scrub{appearance:none;-webkit-appearance:none;display:block;background:linear-gradient(#dedee1,#dedee1) center/100% 1px no-repeat;width:100%;margin:0;height:32px;cursor:grab;touch-action:none}
+.scrub:active{cursor:grabbing}
+.scrub::-webkit-slider-thumb{appearance:none;width:56px;height:12px;background:white;border:1px solid #aaaab1;border-radius:12px;box-shadow:0 1px 2px #0001}
+.scrub::-moz-range-thumb{width:56px;height:12px;background:white;border:1px solid #aaaab1;border-radius:12px}
+@media(max-width:850px){.history .era{flex-basis:25%}.intro{gap:3%}}
+@media(max-width:690px){.intro{display:block}.intro .bio{max-width:none}.desk{margin:20px auto 0;max-width:310px}.history{margin-top:25px}.history .era{flex-basis:33.33333%}.history .framehead small{font-size:12px}.intro .social{gap:12px}}
+@media(max-width:460px){.history .era{flex-basis:40%;height:196px}.era .folder{font-size:13px}.era .file{width:64px;height:57px}.history .framehead h2{font-size:16px}.history .framehead small{margin-left:6px}}
 </style><body><nav aria-label="主导航"></nav><main></main><dialog><button aria-label="关闭" class="round">×</button><img alt="作品细节放大图"></dialog>
 <script>
 const projects=[{"name":"无限暖暖","type":"开放世界 · 跨平台交互","url":"https://jstrieb.github.io/link-lock/#eyJ2IjoiMC4wLjEiLCJlIjoic1NYQ0lub3Ava3FnSzF6V0pLcmhMMDJPMGF3MWYwVXZQMmlLd3g4VEhKcHFiSzFTdmJpczJnend4Qm5wT1NRa3ZYM0QyNXhUdHRKT1JSQ25VQVNaTUdyS1BZaS9wTVdpTmdjPSIsImgiOiLlr4bnoIHor7fogZTns7vmiJHvvIFQTEVBU0UgQ09OVEFDVCBNRSEiLCJzIjoiKzVNSUdSWUVTWE03bXJHYytWN2w4UT09IiwiaSI6ImlnRXlBb3ZOYk4wSG5TQWoifQ==","pic":"images/InfinityNikki.jpg","content":"","year":"2024"},{"name":"混池卡池","type":"游戏系统 · 抽卡交互","url":"https://jstrieb.github.io/link-lock/#eyJ2IjoiMC4wLjEiLCJlIjoiMlpzWlhIVlpieVB3cmpJTVdTWG96MmpmZ0FRTnpoblVCUVlBWUprVk83Ym5iQ0orS2pwNDkzcS9heE9JTTkydmFWY1NONzB0QW5WOThDd0psWUZZeHVRczEzZXNUUT09IiwiaCI6IuWvhueggeivt+iBlOezu+aIke+8gVBMRUFTRSBDT05UQUNUIE1FISIsInMiOiJDMHlZOEswaGFCclFWRHEzdk9vMThBPT0iLCJpIjoiN0pIN2poSWhHVHUxanBWayJ9","pic":"images/混池卡池.png","content":"","year":"游戏项目"},{"name":"翻滚少女","type":"游戏交互","url":"https://jstrieb.github.io/link-lock/#eyJ2IjoiMC4wLjEiLCJlIjoiUHR3M0pNYm1zQk1NSk15a2kzOTluOUp4M1RHY0tmQjlPcEQ4Z09RM3kzYUw3UUgrU2ZXQncvSkw0OU90bTVSSjVUcVduRXphUGVZOGRjUUx2NmpKQ2VtMm5QbHFWQT09IiwiaCI6IuWvhueggeivt+iBlOezu+aIke+8gVBMRUFTRSBDT05UQUNUIE1FISIsInMiOiI3c08wcmcyQTdralpIZHZTaVU5Q2RBPT0iLCJpIjoidXRYZUJSRXZjcnZ2T3A2ZyJ9","pic":"images/翻滚少女2.png","content":"","year":"游戏项目"},{"name":"素食星球","type":"应用设计 · 插画","url":"vegetopia.html","pic":"images/vegetopia_home.png","content":"<img loading=\"lazy\" alt=\"素食星球 · 作品图\" src=\"images/vegetopia_award.png\">\n<p>获奖｜2019 年美国平面设计协会（AIGA）Flux 学生设计竞赛</p>\n<p>我设计了「素食星球」，让想尝试素食的人记录每一餐，看到饮食选择与环境、动物之间的联系。</p>\n<p>泰勒艺术学院</p>\n<p>艺术指导：Kelly Holohan</p>\n<p>2018 年春季</p>\n<img loading=\"lazy\" alt=\"素食星球 · 作品图\" src=\"images/logoo.png\">\n<h3>前期调研</h3>\n<h3>人们如何理解素食与纯素食？</h3>\n<img loading=\"lazy\" alt=\"素食星球 · 作品图\" src=\"images/vegetopia_planet.png\"><img loading=\"lazy\" alt=\"素食星球 · 作品图\" src=\"images/vegetopia_animal.png\"><img loading=\"lazy\" alt=\"素食星球 · 作品图\" src=\"images/vegetopia_human.png\">\n<h3>畜牧业对环境有哪些影响？</h3>\n<p>我从用水、土地占用和废弃物三个角度研究畜牧业的环境成本，思考怎样把宏观数字转化为一餐饭能看懂的反馈。</p>\n<img loading=\"lazy\" alt=\"素食星球 · 作品图\" src=\"images/why1.png\">\n<img loading=\"lazy\" alt=\"素食星球 · 作品图\" src=\"images/why3.png\">\n<h3>饮食选择和动物有什么关系？</h3>\n<p>一生中消耗的动物数量很难直观感受。我想让用户在每次记录饮食时，都能看到自己的选择带来了什么变化。</p>\n<h3>肉类消费还有哪些成本？</h3>\n<p>谷物既可以供人食用，也可以用作饲料。调研让我开始关注食物生产背后的资源分配。</p>\n<img loading=\"lazy\" alt=\"素食星球 · 作品图\" src=\"images/why2.png\">\n<h3>尝试过，为什么没坚持？</h3>\n<p>盖洛普 2018 年的调查中，5% 的美国成年人自认是素食者，3% 自认是纯素食者。Faunalytics 在 2014 年的研究中发现，曾尝试这两种饮食的人中，84% 后来放弃了。</p>\n<h3>生活场景与困难</h3>\n<p>我在素食聚会、餐厅和邮件问卷中收集了约 50 份反馈。有人看不到一餐饭能带来多大改变，有人想尝试，却很难长期改变原有习惯。</p>\n<h3>设计思路</h3>\n<p>我把长期目标拆成每天可以完成的小任务，让用户看见自己的进展，逐步建立坚持下去的信心。</p>\n<h3>关键词</h3>\n<h3>动力、环保、便捷、鼓励、任务</h3>\n<h3>用户研究</h3>\n<h3>目标人群</h3>\n<p>想尝试素食的人、动物保护倡导者和关注环境的用户。</p>\n<img loading=\"lazy\" alt=\"素食星球 · 作品图\" src=\"images/vegetopia_target.png\">\n<h3>用户画像</h3>\n<img loading=\"lazy\" alt=\"素食星球 · 作品图\" src=\"images/vegetopia_persona.png\">\n<h3>功能如何运作</h3>\n<h3>三个核心功能</h3>\n<p>我设计了三种参与方式，让动机不同的人都能找到开始的理由。</p>\n<img loading=\"lazy\" alt=\"素食星球 · 作品图\" src=\"images/vegeteopiafunction1.png\">\n<h3>素食影响计算器</h3>\n<img loading=\"lazy\" alt=\"素食星球 · 作品图\" src=\"images/vegetopiafunction2.png\">\n<h3>饮食日记</h3>\n<img loading=\"lazy\" alt=\"素食星球 · 作品图\" src=\"images/vegetopiafunction3.png\">\n<h3>动物领养</h3>\n<h3>不同用户如何使用这些功能？</h3>\n<p>饮食日记帮助用户在就餐前回顾计划。喜欢动物的人可以通过领养功能参与，关注环保的用户则可以通过计算器查看自己的贡献。</p>\n<img loading=\"lazy\" alt=\"素食星球 · 作品图\" src=\"images/vegetopia_target2l.png\">\n<h3>信息架构与用户流程</h3>\n<img loading=\"lazy\" alt=\"素食星球 · 作品图\" src=\"images/vegetopia_ia.png\">\n<h3>可用性测试</h3>\n<p>我先用线框图测试记录流程，再根据反馈调整月历和日记。</p>\n<p>初版月历不容易看出哪些天吃了肉。我用更醒目的颜色标出这些日期，并把连续素食的天数连起来显示。</p>\n<img loading=\"lazy\" alt=\"素食星球 · 作品图\" src=\"images/Vegetopia_test2-2.png\"><img loading=\"lazy\" alt=\"素食星球 · 作品图\" src=\"images/Vegetopia_test2-1.png\"><img loading=\"lazy\" alt=\"素食星球 · 作品图\" src=\"images/Vegetopia_test1-2.png\"><img loading=\"lazy\" alt=\"素食星球 · 作品图\" src=\"images/Vegetopia_test1-1.png\">\n<p>测试者说，每种食物的分量很难估计，按钮太多也容易犹豫。我去掉了数量输入，只保留食物类别。再次测试时，用户更容易理解记录流程。</p>\n<h3>视觉规范</h3>\n<h3>标志设计</h3>\n<img loading=\"lazy\" alt=\"素食星球 · 作品图\" src=\"images/logoo.png\">\n<h3>草图</h3>\n<img loading=\"lazy\" alt=\"素食星球 · 作品图\" src=\"images/Vegetopia_logo_sketch.png\">\n<h3>字体与配色</h3>\n<img loading=\"lazy\" alt=\"素食星球 · 作品图\" src=\"images/Vegetopia_type.png\">\n<img loading=\"lazy\" alt=\"素食星球 · 作品图\" src=\"images/Vegetopia_color.png\">\n<h3>图标</h3>\n<img loading=\"lazy\" alt=\"素食星球 · 作品图\" src=\"images/Vegetopia_icon.png\">\n<h3>界面设计</h3>\n<img loading=\"lazy\" alt=\"素食星球 · 作品图\" src=\"images/ui.png\">\n<h3>交互原型</h3>\n<p>我用 Principle 制作了原型，下面是用户操作时的录屏。</p>\n<video controls playsinline preload=\"none\" src=\"videos/Vegetopia.mp4\"></video>","year":"2018 春"},{"name":"走进电竞","type":"数据可视化 · 动效","url":"e-sport.html","pic":"images/esport_home.jpg","content":"<img loading=\"lazy\" alt=\"走进电竞 · 作品图\" src=\"images/esport_award.png\">\n<p>我在 2018 年天普大学数据分析挑战赛中制作了动态信息图《走进电竞》，用数据回答媒体公司如何应对电竞行业的变化。</p>\n<p>第六届康卡斯特 NBC 环球与天普大学数据分析挑战赛设计组第一名。<a href=\"https://ibit.temple.edu/analytics/2018-temple-analytics-challenge-winners/\">查看获奖记录 ↗</a></p>\n<p>泰勒艺术学院</p>\n<p>艺术指导：Abby Guido</p>\n<p>2018 年 10 月</p>\n<p>媒体公司怎样跟上电竞的发展？</p>\n<video controls playsinline preload=\"none\" src=\"videos/Esport.mp4\"></video>\n<p>动画分镜</p>\n<img loading=\"lazy\" alt=\"走进电竞 · 作品图\" src=\"images/e-sport_screenshot.png\">","year":"2018 秋"},{"name":"中元节互动墙","type":"互动装置 · 投影","url":"chinese-ghost-festival.html","pic":"images/ghost_home.png","content":"<img loading=\"lazy\" alt=\"中元节互动墙 · 作品图\" src=\"images/ghost_logo.png\">\n<p>我为中元节设计了一面互动墙。观众触碰墙上的图案，投影就会亮起，呈现另一端的回应。比如送出一束花后，可以看到亲人收到花时的表情。我希望观众通过这些动作理解节日习俗，也给思念找到一个具体的表达方式。</p>\n<p>泰勒艺术学院</p>\n<p>艺术指导：Kelly Holohan</p>\n<p>2018 年春季</p>\n<h3>最终呈现</h3>\n<video controls playsinline preload=\"none\" src=\"videos/GhostFestival.mp4\"></video>\n<h3>技术实现</h3>\n<h3>材料</h3>\n<p>树莓派、导电涂料、铜线、纸板和投影仪。<a href=\"https://www.amazon.com/gp/product/B007R9UMXM/ref=ppx_yo_dt_b_search_asin_title?ie=UTF8&amp;psc=1\">查看设备 ↗</a></p>\n<img loading=\"lazy\" alt=\"中元节互动墙 · 作品图\" src=\"images/Pi.jpg\">\n<h3>软件</h3>\n<p>MadMapper、Processing、Illustrator、After Effects 和 Cinema 4D</p>\n<video controls playsinline preload=\"none\" src=\"images/Pi.mp4\"></video>\n<h3>中元节</h3>\n<p>中元节是人们祭祖、追思故人的传统节日。不同地区有各自的仪式，我从中选择了适合触摸与投影表现的意象。</p>\n<h3>画面中的意象</h3>\n<img loading=\"lazy\" alt=\"中元节互动墙 · 作品图\" src=\"images/ghost_latern.png\">\n<h3>灯笼</h3>\n<p>高悬的灯笼为归来的亲人指引方向。</p>\n<img loading=\"lazy\" alt=\"中元节互动墙 · 作品图\" src=\"images/ghost_flower.png\">\n<h3>鲜花</h3>\n<h3>白色和黄色的花朵寄托哀思。</h3>\n<img loading=\"lazy\" alt=\"中元节互动墙 · 作品图\" src=\"images/ghost_papermoney.png\">\n<h3>纸钱</h3>\n<p>在民俗叙事里，火焰把心意送往另一个世界。</p>\n<img loading=\"lazy\" alt=\"中元节互动墙 · 作品图\" src=\"images/ghost_food.png\">\n<h3>香与烛火</h3>\n<p>升起的烟雾连接天地，承载人们想对故人说的话。</p>\n<h3>家宴</h3>\n<p>餐桌上为离世的家人留一个位置，邀请他们一起吃饭。</p>\n<img loading=\"lazy\" alt=\"中元节互动墙 · 作品图\" src=\"images/ghost_float.png\">\n<h3>河灯</h3>\n<p>夜晚放出河灯，为游魂引路。观众还可以把想说的话放进莲花灯里。</p>\n<h3>互动墙画面</h3>\n<img loading=\"lazy\" alt=\"中元节互动墙 · 作品图\" src=\"images/ghost_whole.png\">","year":"2018 春"},{"name":"小小储蓄罐","type":"亲子应用 · 储蓄教育","url":"nest-egg.html","pic":"images/nestegg_home.png","content":"<img loading=\"lazy\" alt=\"小小储蓄罐 · 作品图\" src=\"images/1.png\">\n<p>「小小储蓄罐」是一款亲子储蓄应用。孩子可以为玩具或捐赠设定目标，再通过日常任务看着储蓄一点点增加。</p>\n<p>泰勒艺术学院</p>\n<p>艺术指导：Bryan Satalino</p>\n<p>2019 年秋季</p>\n<img loading=\"lazy\" alt=\"小小储蓄罐 · 作品图\" src=\"images/nestegg_logo.png\">\n<h3>为什么做这款应用？</h3>\n<h3>从冰淇淋车说起</h3>\n<p>老师告诉我，女儿莉莉一听到冰淇淋车的音乐，就忘了自己的储蓄计划。存钱罐里总是空空的。这个小故事让我开始思考，怎样让存钱对孩子也有吸引力？</p>\n<h3>问题</h3>\n<p>眼前的奖励很具体，未来的目标却很抽象，孩子很容易分心。</p>\n<p>我采访了几位孩子，整理出他们难以坚持储蓄的主要原因。</p>\n<h3>设计方案</h3>\n<p>家长与孩子共同创建任务，完成后给予正向反馈。孩子随时可以查看余额和目标进度。</p>\n<h3>设计目标</h3>\n<p>让孩子在自己做选择的过程中，逐渐学会为未来的愿望存钱。</p>\n<h3>用户研究</h3>\n<h3>目标人群</h3>\n<p>面向开始接触零花钱的儿童，以及希望陪伴他们学习理财的家长。</p>\n<img loading=\"lazy\" alt=\"小小储蓄罐 · 作品图\" src=\"images/nestegg_target.png\">\n<h3>用户画像</h3>\n<img loading=\"lazy\" alt=\"小小储蓄罐 · 作品图\" src=\"images/nestegg_persona.png\">\n<h3>流程设计</h3>\n<h3>信息架构</h3>\n<img loading=\"lazy\" alt=\"小小储蓄罐 · 作品图\" src=\"images/nestegg_iamap.png\">\n<h3>使用流程</h3>\n<p>我把家长端与儿童端分开设计，再把任务创建、完成和确认串成一条流程。</p>\n<img loading=\"lazy\" alt=\"小小储蓄罐 · 作品图\" src=\"images/nestegg_userflow.png\">\n<h3>测试与迭代</h3>\n<h3>亲子测试</h3>\n<img loading=\"lazy\" alt=\"小小储蓄罐 · 作品图\" src=\"images/IMG_3527.jpg\">\n<img loading=\"lazy\" alt=\"小小储蓄罐 · 作品图\" src=\"images/IMG_3533-2.jpg\">\n<p>我邀请几组家长和孩子一起试用，合并了功能重复的页面，也重新安排了信息层级。测试中有个很有趣的建议：目标是 100 美元的蛋形储蓄罐，应该比 80 美元的更大。这样孩子一眼就能比较金额。</p>\n<h3>视觉规范</h3>\n<h3>标志设计</h3>\n<h3>最终方案</h3>\n<img loading=\"lazy\" alt=\"小小储蓄罐 · 作品图\" src=\"images/nestegg_logo.png\">\n<h3>标志草图</h3>\n<img loading=\"lazy\" alt=\"小小储蓄罐 · 作品图\" src=\"images/nestegg_logosketch.png\">\n<h3>配色与字体</h3>\n<img loading=\"lazy\" alt=\"小小储蓄罐 · 作品图\" src=\"images/nesteg_color.png\">\n<img loading=\"lazy\" alt=\"小小储蓄罐 · 作品图\" src=\"images/nestegg_type.png\">\n<h3>图标与组件</h3>\n<img loading=\"lazy\" alt=\"小小储蓄罐 · 作品图\" src=\"images/nestegg_icon.png\"><img loading=\"lazy\" alt=\"小小储蓄罐 · 作品图\" src=\"images/nestegg_button.png\">\n<h3>界面设计</h3>\n<img loading=\"lazy\" alt=\"小小储蓄罐 · 作品图\" src=\"images/nestegg_ui.png\">\n<h3>交互原型</h3>\n<h3>家长端</h3>\n<p><a href=\"https://invis.io/W7YRZZAS3P2\">打开原型 ↗</a></p>\n<h3>儿童端</h3>\n<p><a href=\"https://invis.io/9TYS03C7KV4\">打开原型 ↗</a></p>","year":"2019 秋"},{"name":"自然实验室","type":"产品设计 · 增强现实","url":"nature-lab.html","pic":"images/naturelab_home.png","content":"<img loading=\"lazy\" alt=\"自然实验室 · 作品图\" src=\"images/naturelab_final.jpg\">\n<img loading=\"lazy\" alt=\"自然实验室 · 作品图\" src=\"images/naturelab_logo.jpg\">\n<p>「自然实验室」把纸板手工与增强现实结合起来。孩子先亲手搭出显微镜，再用手机观察四季里细小的变化。</p>\n<p>泰勒艺术学院</p>\n<p>艺术指导：Dermot Mac Cormack</p>\n<p>2020 年春季</p>\n<h3>盒内物件</h3>\n<img loading=\"lazy\" alt=\"自然实验室 · 作品图\" src=\"images/naturelab_all.png\">\n<h3>材料清单</h3>\n<p>3 张硬纸板，用于组装显微镜和玻片架。4 张四季插画板，共有 16 块图案。1 张塑料板，可以拆出 12 片透明玻片。</p>\n<h3>四季插画</h3>\n<p>四张插画描绘同一座东方庭院的春、夏、秋、冬。</p>\n<h3>怎么玩？</h3>\n<h3>第一步 · 制作玻片</h3>\n<img loading=\"lazy\" alt=\"自然实验室 · 作品图\" src=\"images/naturelab_frag.png\"><img loading=\"lazy\" alt=\"自然实验室 · 作品图\" src=\"images/naturelab_matched.png\">\n<p>从盒中取出四季插画板和塑料板，拆下图案与透明玻片，找到对应的形状并拼合。</p>\n<h3>第二步 · 组装显微镜</h3>\n<p>取出硬纸板，按说明折叠并组装显微镜和玻片架。</p>\n<img loading=\"lazy\" alt=\"自然实验室 · 作品图\" src=\"images/naturelab_side.png\"><img loading=\"lazy\" alt=\"自然实验室 · 作品图\" src=\"images/naturelab_front.png\"><img loading=\"lazy\" alt=\"自然实验室 · 作品图\" src=\"images/naturelab_box.png\">\n<p>第三步 · 观察四季</p>\n<p>把做好的玻片插入显微镜底座。将手机放在顶部，打开 Artivive 扫描玻片，观看四季动画。</p>\n<img loading=\"lazy\" alt=\"自然实验室 · 作品图\" src=\"images/naturelab_final_1.jpg\"><img loading=\"lazy\" alt=\"自然实验室 · 作品图\" src=\"images/naturelab_phone.jpg\"><img loading=\"lazy\" alt=\"自然实验室 · 作品图\" src=\"images/naturelab_side_slide.jpg\">","year":"2020 春"},{"name":"捕捉小怪兽","type":"儿童游戏 · 增强现实","url":"monster-catcher.html","pic":"images/monster_home.png","content":"<img loading=\"lazy\" alt=\"捕捉小怪兽 · 作品图\" src=\"images/monster_home_1.png\">\n<p>这款儿童增强现实游戏把睡前想象中的怪物变成可以认识、收集和送回家的小伙伴。</p>\n<img loading=\"lazy\" alt=\"捕捉小怪兽 · 作品图\" src=\"images/monster_logo.png\">\n<h3>灵感</h3>\n<h3>睡前的房间</h3>\n<p>关灯以后，熟悉的房间可能变得有点可怕。如果孩子能自己找到藏起来的怪物，再帮它回家，会发生什么？</p>\n<h3>设计思路</h3>\n<p>我把怪物画得可爱、亲切，让孩子主动探索房间，认识怪物，再把它送回自己的星球。</p>\n<h3>关键词</h3>\n<h3>可爱、有趣、启发、互动、安静</h3>\n<h3>核心玩法</h3>\n<p>用相机环顾房间，找到今天出现的怪物。和它互动后，把它拖回森林、水域、熔岩或冰雪星球。选错星球，怪物就会逃走。每天只能捕捉一只，稀有度各不相同。孩子可以在星球上回看收集结果，也能翻开图鉴读故事。</p>\n<h3>怎样捕捉怪物？</h3>\n<p>下面的演示展示了从寻找怪物到送它回家的过程。</p>\n<video controls playsinline preload=\"none\" src=\"videos/MonsterCatcher.mp4\"></video>\n<h3>前期调研</h3>\n<h3>目标人群</h3>\n<img loading=\"lazy\" alt=\"捕捉小怪兽 · 作品图\" src=\"images/monster_target.jpg\">\n<h3>平板上的交互</h3>\n<p>孩子用摄像头在房间里寻找怪物，然后直接把它拖到对应的星球。</p>\n<img loading=\"lazy\" alt=\"捕捉小怪兽 · 作品图\" src=\"images/monster_platform.jpg\">\n<img loading=\"lazy\" alt=\"捕捉小怪兽 · 作品图\" src=\"images/monster_platform2.jpg\">\n<h3>信息架构</h3>\n<img loading=\"lazy\" alt=\"捕捉小怪兽 · 作品图\" src=\"images/monster_iamap.jpg\">\n<h3>视觉规范</h3>\n<h3>配色与字体</h3>\n<img loading=\"lazy\" alt=\"捕捉小怪兽 · 作品图\" src=\"images/monster_color.jpg\">\n<img loading=\"lazy\" alt=\"捕捉小怪兽 · 作品图\" src=\"images/monster_type.jpg\">\n<h3>图标与按钮</h3>\n<img loading=\"lazy\" alt=\"捕捉小怪兽 · 作品图\" src=\"images/monster_button.png\">\n<h3>怪物形象</h3>\n<img loading=\"lazy\" alt=\"捕捉小怪兽 · 作品图\" src=\"images/monster.png\">\n<h3>界面设计</h3>\n<img loading=\"lazy\" alt=\"捕捉小怪兽 · 作品图\" src=\"images/monster_timberland.png\">\n<img loading=\"lazy\" alt=\"捕捉小怪兽 · 作品图\" src=\"images/monster_waterland.png\">\n<img loading=\"lazy\" alt=\"捕捉小怪兽 · 作品图\" src=\"images/monster_lavaland.png\">\n<img loading=\"lazy\" alt=\"捕捉小怪兽 · 作品图\" src=\"images/monster_iceland.png\">\n<p>怪物星球：森林、水域、熔岩与冰雪</p>\n<img loading=\"lazy\" alt=\"捕捉小怪兽 · 作品图\" src=\"images/book.png\">\n<h3>首页与怪物故事书</h3>\n<h3>交互原型</h3>\n<p>我用 InVision 制作了可交互的游戏原型。</p>\n<p><a href=\"https://invis.io/EYX4JM9NRZQ\">打开原型 ↗</a></p>","year":"增强现实"},{"name":"创意编程实验","type":"网页游戏 · 创意编程","url":"p5js.html","pic":"images/p5js_home.png","content":"<img loading=\"lazy\" alt=\"创意编程实验 · 作品图\" src=\"images/vegetopia_award.png\">\n<h3>太阳系排序游戏</h3>\n<h3>创意编程 · 网页游戏</h3>\n<p>把顶部的行星拖到对应的轨道上。位置正确时，行星会停在轨道中。试着把整个太阳系重新拼起来。</p>\n<p>2019 年 AIGA Flux 学生设计竞赛获奖作品。<a href=\"http://fluxdesigncompetition.org/winners.php\">查看获奖记录 ↗</a></p>\n<p>泰勒艺术学院</p>\n<p>艺术指导：Jenny Kowalski</p>\n<p>2019 年春季</p>\n<p><a href=\"https://editor.p5js.org/CynthiaDesign/full/FfrF6kjc4\">打开游戏 ↗</a></p>\n<p><a href=\"https://editor.p5js.org/CynthiaDesign/embed/FfrF6kjc4\">打开原型 ↗</a></p>\n<img loading=\"lazy\" alt=\"创意编程实验 · 作品图\" src=\"images/p5js_screenshot.png\">\n<img loading=\"lazy\" alt=\"创意编程实验 · 作品图\" src=\"images/vegetopia_award.png\">\n<h3>农场节拍</h3>\n<h3>创意编程 · 网页游戏</h3>\n<p>我把虚拟钢琴放进农场场景，让孩子在平板上触摸琴键，和朋友一起弹唱《老麦克唐纳有个农场》。电脑端可以缩小页面查看完整琴键。</p>\n<p>作品获得 2019 年 AIGA Flux 学生设计竞赛奖项，并入选 2020 年 p5.js 作品展。<a href=\"http://fluxdesigncompetition.org/winners.php\">查看获奖记录 ↗</a>　<a href=\"https://showcase.p5js.org/#/\">查看作品展 ↗</a></p>\n<p>泰勒艺术学院</p>\n<p>艺术指导：Jenny Kowalski</p>\n<p>2019 年春季</p>\n<p><a href=\"https://editor.p5js.org/CynthiaDesign/full/FfrF6kjc4\">打开游戏 ↗</a></p>\n<video controls playsinline preload=\"none\" src=\"videos/Farm.mp4\"></video>","year":"2019 春"},{"name":"蓝色家园","type":"互动插画","url":"blue-home.html","pic":"images/blueHome_home.jpg","content":"<p>「蓝色家园」是面向儿童的互动插画网站。孩子点击动物，就能听到它与水、栖息地和气候有关的故事。</p>\n<p>泰勒艺术学院</p>\n<p>艺术指导：Dermont Mac Comack</p>\n<p>2019 年春季</p>\n<h3>场景插画</h3>\n<p>四组环境分别是冰川与海洋、沙漠与沙地、森林与丛林、草原与山地。点击插画可查看大图。</p>\n<img loading=\"lazy\" alt=\"蓝色家园 · 作品图\" src=\"images/bluehome_dessert.jpg\"><img loading=\"lazy\" alt=\"蓝色家园 · 作品图\" src=\"images/bluehome_forest.jpg\"><img loading=\"lazy\" alt=\"蓝色家园 · 作品图\" src=\"images/bluehome_grassland.jpg\"><img loading=\"lazy\" alt=\"蓝色家园 · 作品图\" src=\"images/bluehome_glacier.jpg\">","year":"2019 春"},{"name":"欢迎餐桌","type":"品牌与空间 · 团队合作","url":"st-james.html","pic":"images/st_home.jpg","content":"<p>我们与费城圣詹姆斯学校合作，为校内提供食品和衣物的社区空间设计品牌、壁画与环境导视。</p>\n<p>5,000 美元</p>\n<p>这次合作为学校带来了一笔 5,000 美元的捐赠。</p>\n<p>泰勒艺术学院</p>\n<p>艺术指导：Kelly Holohan</p>\n<p>2019 年春季</p>\n<img loading=\"lazy\" alt=\"欢迎餐桌 · 作品图\" src=\"images/st_home_1.JPG\">\n<p>团队先与校方沟通需求，提出三个方向。根据教职员工的反馈，我们选择为新成立的关怀中心建立一套完整的视觉识别系统。</p>\n<h3>视觉规范</h3>\n<p>我希望来领取物资的家庭感到自在。团队绘制了 150 多个图标，从费城的扭结面包到家用工具，都是人们在这里能找到的物品。明亮的色彩、经典字体和可调整的标志，让校方之后也能独立制作活动与募捐物料。</p>\n<video controls playsinline preload=\"none\" src=\"videos/StJames.mp4\"></video>\n<h3>食谱卡、海报与空间设计</h3>\n<img loading=\"lazy\" alt=\"欢迎餐桌 · 作品图\" src=\"images/st_recipe.JPG\"><img loading=\"lazy\" alt=\"欢迎餐桌 · 作品图\" src=\"images/st_room3.JPG\"><img loading=\"lazy\" alt=\"欢迎餐桌 · 作品图\" src=\"images/st_poster.png\"><img loading=\"lazy\" alt=\"欢迎餐桌 · 作品图\" src=\"images/st_recipe.gif\"><img loading=\"lazy\" alt=\"欢迎餐桌 · 作品图\" src=\"images/Screen-Shot-2020-05-20-at-02.19.35.png\">\n<h3>帆布袋与丝网印刷教学</h3>\n<img loading=\"lazy\" alt=\"欢迎餐桌 · 作品图\" src=\"images/st_bag.png\"><img loading=\"lazy\" alt=\"欢迎餐桌 · 作品图\" src=\"images/st_kid.JPG\"><img loading=\"lazy\" alt=\"欢迎餐桌 · 作品图\" src=\"images/beauty_1589953938101.JPG\">\n<h3>冰箱贴</h3>\n<img loading=\"lazy\" alt=\"欢迎餐桌 · 作品图\" src=\"images/st_fridge.JPG\"><img loading=\"lazy\" alt=\"欢迎餐桌 · 作品图\" src=\"images/st_fridge_all.png\"><img loading=\"lazy\" alt=\"欢迎餐桌 · 作品图\" src=\"images/st-fridge2.JPG\">\n<h3>壁画</h3>\n<img loading=\"lazy\" alt=\"欢迎餐桌 · 作品图\" src=\"images/st_mural.JPG\">","year":"2019 春"}];
@@ -83,8 +96,15 @@ const email='<a href="mailto:cynthia.cheng625@gmail.com">'+icon(6)+' 邮件</a>'
 const social='<div class="social"><a href="'+root+'documents/CV_Cynthia_Cheng.pdf">'+icon(4)+' 英文简历</a><i></i><a href="'+root+'documents/程曦简历.pdf">中文简历</a>'+linkedin+'</div>';
 const avatar='<img class="avatar" alt="程曦" src="'+root+'images/beauty_1587239684968.JPG">';
 const link=i=>'#work-'+i;
-function folder(i,j){let d=projects[i];return '<div class="slot" style="--c:'+colors[i]+'"><div class="tick '+(marks[j].startsWith('20')?'major':'')+'"><span>'+marks[j]+'</span></div><div class="marker"></div><a class="folder" href="'+link(i)+'"><span class="file"><span class="rear"></span><span class="paper one"><img alt="" src="'+root+d.pic+'"></span><span class="paper"><img alt="" src="'+root+d.pic+'"></span><span class="front"></span></span><span>'+d.name+'</span><span class="tip">'+(i<3?'受保护的案例':'查看案例')+' ↗</span></a></div>'}
-function home(){return '<div class="home"><section class="bio">'+avatar+'<h1><span>你好，我是</span><br>程曦</h1><p>我是一名<b>资深游戏交互设计师</b>，为手机、电脑和主机设计游戏体验。</p><p>在<b>《无限暖暖》</b>，我担任主交互设计师和制作人助理，陪着项目从早期原型走到全球上线，再到持续运营。</p><p>我喜欢观察玩家停顿的那几秒。有时挪动一个按钮，有时让整个界面暂时消失，就能让人更专注于眼前的世界。</p><p>欢迎通过 '+linkedin+' 或 '+email+' 联系我。</p>'+social+'</section><section class="timebox" aria-label="项目时间轴"><div class="ruler">'+order.map(folder).join('')+'</div><div class="indicator"><div class="handle" tabindex="0" role="slider" aria-label="切换项目" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="'+(order.length-1)+'"></div><a class="casejump"><span></span> ↗</a></div></section></div>'}
+const names=["Infinity Nikki","Gacha System","Rolling Girl","Vegetopia","E-Sport","Chinese Ghost Festival","Nest Egg","Nature Lab","Monster Catcher","P5JS","Blue Home","The Welcome Table"];
+const dates=['2024','Game UX','Game UX','2018 · Spring','2018 · Fall','2018 · Spring','2019 · Fall','2020 · Spring','AR Game','2019 · Spring','2019 · Spring','2019 · Spring'];
+function folder(i){
+ const d=projects[i];
+ return '<div class="era" style="--c:'+colors[i]+'"><time>'+dates[i]+'</time><a draggable="false" class="folder" href="'+link(i)+'"><span class="file"><span class="rear"></span><span class="paper one"></span><span class="paper"><img draggable="false" alt="" src="'+root+d.pic+'"></span><span class="front"></span></span><span>'+names[i]+'</span></a></div>'
+}
+function home(){
+ return '<div lang="en"><div class="intro"><section class="bio"><div class="hello">'+avatar+'<h1><span>Hi, I’m</span><br>Cynthia Xi Cheng</h1></div><p>I’m a <b>Game UX Lead</b> designing for mobile, PC and console.</p><p>On <b>Infinity Nikki</b>, I led the interaction design team and worked alongside the producer from the first demo through global launch and live updates.</p><p>I like watching the moments when players pause. Sometimes moving a button helps. Sometimes the best thing I can do is let the whole interface fade away so they can frame the perfect shot.</p><div class="social">'+email.replace('邮件','Email')+linkedin.replace('领英','LinkedIn')+'<i></i><a href="'+root+'documents/CV_Cynthia_Cheng.pdf">'+icon(4)+' Resume</a><a href="'+root+'documents/程曦简历.pdf">中文简历</a></div></section><figure class="desk" aria-label="Move across the window to change the sky"><img src="'+root+'cynthia.gif" alt="Cynthia typing at her desk" draggable="false"></figure></div><section class="history"><div class="framehead"><h2>Project timeline<small id="count"></small></h2><div><button class="round" aria-label="Previous project">←</button><button class="round" aria-label="Next project">→</button></div></div><div class="strip" tabindex="0" aria-label="Drag left or right to explore projects">'+order.map(folder).join('')+'</div><input type="range" class="scrub" aria-label="Scroll projects" min="0" max="1000" value="0"></section></div>'
+}
 function about(){return '<section class="essay">'+avatar+'<h1>你好，我是程曦</h1><p>我是一名资深游戏交互设计师。做拍照系统时，我最在意的一个细节是，玩家开始转动镜头的那一刻，屏幕上的按钮是不是也该悄悄退到一边？</p><p>我喜欢做这样的情感化设计。玩家专心构图时，让界面淡出去。等他们想调光、换姿势时，又能很快找到想用的工具。</p><h2>从第一个原型到全球上线</h2><p>我做过开放世界、搜打撤、大型多人在线角色扮演和沙盒生存游戏。在<a href="#work-0">《无限暖暖》</a>，我担任主交互设计师和制作人助理，从早期概念探索、原型验证一路跟到全球上线和持续运营。</p><p>我为手机、电脑和主机设计过不同的操作方式，也参与了多语言适配和海外版本协作。玩家换了设备，手上的操作可以变，熟悉的功能依然应该找得到。</p><h2>带团队，也动手做原型</h2><p>我曾带领约 20 人的交互设计团队，搭建体验设计框架、设计规范、组件库和设计验收流程。我喜欢和设计师一起看玩家在测试里犹豫的那几秒，再和策划、美术、程序一起找原因。</p><p>设计、技术和商业方面的学习经历，让我习惯从不同角度看同一个问题。遇到大家说不清的手感，我会直接用虚幻引擎 4 或 5，配合 UMG 和蓝图搭出可操作的原型，让大家拿起手柄试一试。</p><h2>工作之外</h2><p>我喜欢画插画、去不同的地方旅行，家里还有两只猫。如果让它们参加可用性测试，我猜第一轮反馈会很直接：键盘挺舒服，人可以挪一挪。</p><p>'+email+'　'+linkedin+'</p>'+social+'</section>'}
 function piece(i,small=false){
  const d=projects[i];
@@ -95,12 +115,14 @@ function frames(){
 }
 function gallery(){
  const g=main.querySelector('.strip'),[prev,next]=main.querySelectorAll('.framehead button'),count=main.querySelector('#count');
+ const scrub=main.querySelector(".scrub");if(scrub)scrub.oninput=()=>{g.scrollLeft=max()*Number(scrub.value)/1000};
  const width=()=>g.firstElementChild.getBoundingClientRect().width,max=()=>Math.max(0,g.scrollWidth-g.clientWidth);
  let start,x,id=null,dragged=false;
  function refresh(){
+  if(scrub)scrub.value=Math.round(1000*g.scrollLeft/Math.max(1,max()));
   prev.disabled=g.scrollLeft<=1;next.disabled=g.scrollLeft>=max()-1;
   const first=Math.max(1,Math.floor((g.scrollLeft+2)/width())+1);
-  const end=next.disabled?order.length:Math.min(order.length,Math.ceil((g.scrollLeft+g.clientWidth-parseFloat(getComputedStyle(g).paddingLeft)-2)/width()));
+  const end=scrub&&next.disabled?order.length:scrub?Math.min(order.length,first+Math.floor(g.clientWidth/width()+0.01)-1):next.disabled?order.length:Math.min(order.length,Math.ceil((g.scrollLeft+g.clientWidth-parseFloat(getComputedStyle(g).paddingLeft)-2)/width()));
   count.textContent=first+'–'+end+' / '+order.length;
  }
  function move(to){g.scrollTo({left:Math.max(0,Math.min(max(),to)),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}
@@ -119,102 +141,49 @@ function gallery(){
 const notes=[['玩法创意','作为制作人助理，我从玩家在开放世界里想做的事出发，提出玩法建议，并和策划讨论这些想法如何融入探索过程。'],['交互设计','拍照系统最初考虑从移动端衍生出其他版本。经过内部试玩和外部玩家测试，我们为触屏、键鼠和手柄分别设计操作，保留一致的功能分类和信息层级。'],['设计体系与管理','我带领约 20 人的交互设计团队，建立共用组件、多语言适配规范和各平台的验收标准。'],['技术与引擎','我在虚幻引擎 5 中使用 UMG 和蓝图搭建交互原型，让团队在正式开发前就能体验和验证操作流程。']];
 function work(i){let d=projects[i],next=order[(order.indexOf(i)+1)%order.length];return '<article><a href="'+last+'" id="back">← 返回</a><h1>'+d.name+'</h1><div class="muted">'+d.type+'</div><img class="cover" alt="'+d.name+'" src="'+root+d.pic+'">'+(i<3?'<div class="actions"><span>'+icon(5)+' 需要访问密码</span><a href="'+d.url+'">查看受保护的案例 ↗</a></div>'+(i===0?notes.map(([t,p],k)=>'<h2><span class="muted">0'+(k+1)+'</span> &nbsp;'+t+'</h2><p>'+p+'</p>').join(''):''):'<div class="story">'+d.content.replaceAll('src="images/','src="'+root+'images/').replaceAll('src="videos/','src="'+root+'videos/')+'</div><p><a href="'+root+d.url+'">查看原版项目页 ↗</a></p>')+'<div class="actions"><a href="#home">⌂ 首页</a><a href="'+link(next)+'">下一个 · '+projects[next].name+' →</a></div></article>'}
 
-let currentProject=0, releaseTimeline=()=>{};
-function setupTimeline(box){
- const list=box.querySelector('.ruler'), rail=box.querySelector('.indicator'), knob=box.querySelector('.handle'), jump=box.querySelector('.casejump'), items=[...list.querySelectorAll('.folder')];
- const lastIndex=items.length-1, clamp=n=>Math.max(0,Math.min(lastIndex,n));
- let top,step,spacing,pos=currentProject,drag=null,frame=0,block=false,selected=-1;
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- function draw(value){
-   pos=clamp(value);
-   const y=top+step*pos;
-   list.style.transform='translateY('+(y-spacing*(pos+.5))+'px)';
-   rail.style.transform='translateY('+y+'px)';
-   const index=Math.round(pos);
-   if(index===selected)return;
-   selected=index;
-   const id=order[index], name=projects[id].name;
-   knob.setAttribute('aria-valuenow',index);
-   knob.setAttribute('aria-valuetext',name);
-   jump.href=link(id);
-   jump.querySelector('span').textContent=name+' · 查看案例';
-   jump.setAttribute('aria-label',name+' · 查看案例');
-   jump.style.setProperty('--dot',colors[id]);
- }
- function resize(){
-   const h=box.clientHeight;
-   spacing=list.firstElementChild.offsetHeight;
-   top=Math.min(248,Math.max(105,h*.322));
-   step=(h-Math.min(150,h*.208)-top)/lastIndex;
-   draw(pos);
- }
- function go(value){
-   currentProject=clamp(Math.round(value));cancelAnimationFrame(frame);
-   const start=pos,t0=performance.now();
-   function tick(now){
-     const t=reduced.matches?1:Math.min(1,Math.max(0,(now-t0)/300));
-     draw(start+(currentProject-start)*(1-(1-t)**3));
-     if(t<1)frame=requestAnimationFrame(tick);
+let releaseTimeline=()=>{},stopDesk=()=>{},p5Ready;
+function mountDesk(host){
+ let disposed=false,art,x=195;
+ if(!p5Ready)p5Ready=new Promise((ok,fail)=>{
+  const script=document.createElement('script');
+  script.src=root+'js/p5.min.js';script.onload=ok;script.onerror=fail;document.head.appendChild(script)
+ });
+ stopDesk=()=>{disposed=true;if(art)art.remove();stopDesk=()=>{}};
+ p5Ready.then(()=>{
+  if(disposed)return;
+  art=new window.p5(p=>{
+   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+   p.setup=()=>{p.createCanvas(400,360);p.frameRate(30);if(reduce)p.noLoop()};
+   host.onpointermove=host.onpointerdown=e=>{
+    const bounds=host.getBoundingClientRect();
+    x=Math.min(400,Math.max(0,400*(e.clientX-bounds.left)/bounds.width));
+    if(reduce)p.redraw()
+   };
+   function star(cx,cy,r,speed,alpha){
+    p.push();p.translate(cx,cy);p.rotate(-p.frameCount/speed);
+    p.fill(255,210,34,alpha);p.beginShape();
+    for(let j=0;j<8;j++){const a=j*Math.PI/4,k=j%2?r*.31:r;p.vertex(Math.cos(a)*k,Math.sin(a)*k)}
+    p.endShape(p.CLOSE);p.pop()
    }
-   tick(t0);
- }
- resize();
- const observer=new ResizeObserver(resize);observer.observe(box);
- box.ondragstart=e=>e.preventDefault();
- box.onpointerdown=e=>{
-   if(!e.isPrimary||e.button!==0)return;
-   block=false;
-   const handle=!!e.target.closest('.indicator');
-   if(!handle&&e.pointerType==='touch'&&!e.target.closest('.slot'))return;
-   cancelAnimationFrame(frame);
-   drag={id:e.pointerId,y:e.clientY,start:pos,handle};
- };
- box.onpointermove=e=>{
-   if(!drag||drag.id!==e.pointerId)return;
-   const delta=e.clientY-drag.y;
-   if(!block&&Math.abs(delta)<5)return;
-   if(!block){box.setPointerCapture(e.pointerId);box.classList.add('dragging');block=true}
-   draw(drag.start+delta/(drag.handle?step:step-spacing));
- };
- function end(e){
-   if(!drag||drag.id!==e.pointerId)return;
-   drag=null;box.classList.remove('dragging');
-   go(block?pos:currentProject);
- }
- box.onpointerup=box.onpointercancel=box.onlostpointercapture=end;
- box.addEventListener('click',e=>{
-   if(block&&e.detail){e.preventDefault();e.stopPropagation();return}
-   const n=items.indexOf(e.target.closest('.folder'));
-   currentProject=n<0?selected:n;
- },true);
- knob.onkeydown=e=>{
-   const actions={ArrowDown:1,ArrowUp:-1,ArrowRight:1,ArrowLeft:-1,PageDown:3,PageUp:-3,Home:-lastIndex,End:lastIndex};
-   if(Object.hasOwn(actions,e.key)){e.preventDefault();go(currentProject+actions[e.key])}
-   if(e.key==='Enter')jump.click();
- };
- items.forEach((item,i)=>{item.draggable=false;item.onfocus=()=>{if(!drag&&item.matches(':focus-visible')){box.scrollTop=0;go(i)}}});
- let sum=0,when=-Infinity,prev=-Infinity;
- function wheel(e){
-   if(e.ctrlKey||drag||!e.deltaY)return;
-   const d=e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?box.clientHeight:1);
-   if((currentProject===0&&d<0)||(currentProject===lastIndex&&d>0))return;
-   e.preventDefault();
-   if(e.timeStamp-prev>130||d*sum<0)sum=0;
-   prev=e.timeStamp;sum+=d;
-   if(Math.abs(sum)>=32&&e.timeStamp-when>155){go(currentProject+Math.sign(sum));when=e.timeStamp;sum=0}
- }
- box.addEventListener('wheel',wheel,{passive:false});
- releaseTimeline=()=>{observer.disconnect();cancelAnimationFrame(frame);releaseTimeline=()=>{}};
+   p.draw=()=>{
+    const day=Math.sin(x*Math.PI/400),night=1-day;
+    p.background(255);p.noStroke();p.fill(20+180*day,50+180*day,70+180*day);p.rect(60,20,270,240);
+    star(150,50,15,120,210*night);star(304,85,10,240,170*night);star(245,114,9,100,145*night);star(94,138,8,150,165*night);
+    p.fill(218,133+25*night,138);p.ellipse(x,350-Math.sqrt(Math.max(0,50000-(x-250)**2)),120,120);
+    p.fill(255);p.rect(0,0,400,20);p.rect(0,0,60,360);p.rect(330,0,70,360);p.rect(0,260,400,100);
+    p.noFill();p.stroke(25);p.strokeWeight(5);p.rect(60,20,270,240)
+   };
+  },host)
+ }).catch(()=>{p5Ready=null})
 }
-
 let last='#home',previous='',positions={};history.scrollRestoration='manual';
-function render(){releaseTimeline();if(location.hash==='#read')history.replaceState(null,'','#home');let key=location.hash.slice(1)||'home',i=Number(key.split('-')[1]),isWork=key.startsWith('work-')&&!!projects[i];if(previous){positions[previous]=[scrollY,document.querySelector('.strip')?.scrollLeft||0];if(!previous.startsWith('work-'))last='#'+previous}
+function render(){stopDesk();releaseTimeline();if(location.hash==='#read')history.replaceState(null,'','#home');let key=location.hash.slice(1)||'home',i=Number(key.split('-')[1]),isWork=key.startsWith('work-')&&!!projects[i];if(previous){positions[previous]=[scrollY,document.querySelector('.strip')?.scrollLeft||0];if(!previous.startsWith('work-'))last='#'+previous}
 previous=key;document.onkeydown=null;dialog.close();document.title=(isWork?projects[i].name:key==='frames'?'作品':key==='about'?'关于我':'游戏交互设计')+' · 程曦';
 nav.innerHTML=[['home','首页',0],['frames','作品',1],['about','关于我',3]].map(([id,t,j])=>'<a aria-label="'+t+'" '+(key===id?'class="active" aria-current="page"':'')+' href="#'+id+'">'+icon(j)+t+'</a>').join('');
 main.style.width=key==='frames'?'100%':'';
 main.innerHTML=isWork?work(i):key==='about'?about():key==='frames'?frames():home();
-const box=main.querySelector('.timebox');if(box)setupTimeline(box);
-if(key==='frames'){gallery();document.querySelector('.strip').scrollLeft=positions[key]?.[1]||0}
+const desk=main.querySelector('.desk');if(desk)mountDesk(desk);
+if(desk||key==='frames'){gallery();document.querySelector('.strip').scrollLeft=positions[key]?.[1]||0}
 document.querySelectorAll('.story img').forEach(img=>img.onclick=()=>{dialog.querySelector('img').src=img.src;dialog.showModal()});
 scrollTo(0,isWork?0:positions[key]?.[0]||0)}
 dialog.onclick=()=>dialog.close();window.onhashchange=render;render();
