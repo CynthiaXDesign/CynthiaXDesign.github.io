@@ -371,25 +371,23 @@ body nav .site-language-switch button:focus-visible{outline-color:var(--orange-i
 }
 /* About — the hint sits outside the window and never intercepts pointer events. */
 .essay .desk .window-cue{
- position:absolute;left:84.5%;top:12%;width:128px;z-index:2;
+ position:absolute;left:84.5%;top:60%;width:128px;z-index:2;
  color:var(--ink-blue);pointer-events:none;user-select:none;
 }
 .window-cue span{
- position:absolute;left:100%;bottom:100%;white-space:nowrap;
+ position:absolute;left:100%;top:100%;white-space:nowrap;
  font:600 16px/1.4 "Avenir Next",ui-rounded,"PingFang SC","Microsoft YaHei",sans-serif;
- letter-spacing:.04em;transform:translateX(-37%) rotate(-6deg);
+ letter-spacing:.04em;transform:translateX(-37%) rotate(-5deg);
 }
 html[lang="en"] .window-cue span{letter-spacing:.005em}
-.window-cue svg{display:block;width:100%;height:auto;overflow:visible;fill:none;stroke:var(--orange);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.window-cue svg{display:block;transform:scaleY(-1);width:100%;height:auto;overflow:visible;fill:none;stroke:var(--orange);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .window-cue .cue-line{stroke-dasharray:5 6}
 .window-cue .cue-head{stroke-width:3}
-.window-cue .cue-above{display:none}
 @media(max-width:700px){
- .essay>.desk{margin-top:56px}
- .essay .desk .window-cue{left:62%;top:auto;bottom:96.6%;width:min(35%,116px)}
- .window-cue span{left:100%;transform:translateX(-90%) rotate(-5deg);font-size:15px}
- .window-cue .cue-side{display:none}
- .window-cue .cue-above{display:block}
+ .essay>.desk{width:min(400px,calc(100% - 56px));left:-28px}
+ .essay .desk .window-cue{width:28%}
+ .window-cue span{left:14%;transform:rotate(-5deg);font-size:clamp(13px,3.7vw,15px)}
+ .window-cue svg{stroke-width:3}
 }
 </style>
 <script id="site-language-script">(()=>{
@@ -514,7 +512,7 @@ function folder(i){
 function home(){
  return '<div lang="en"><div class="intro"><section class="bio"><div class="hello"><h1><span>Hi, I&#39;m</span><br>Cynthia Xi Cheng</h1></div><p>I&#39;m a <b>User Experience Designer</b> who makes complex things feel simple, intuitive, and a little more human.</p><p>I spend a lot of time designing things that I hope players never have to think about. Ironically, being unnoticed is part of the job. I want players to get lost in the game, not in its menus. And when they do interact with the UI, it should feel like part of the fun.</p><div class="social"><a href="'+root+'documents/Cynthia_Cheng_English_Resume.pdf?v=2b072bcc" download="Cynthia_Cheng_English_Resume.pdf">'+icon(4)+' Resume</a><a href="'+root+'documents/程曦_中文简历.pdf?v=02649cfd" download="程曦_中文简历.pdf">'+icon(4)+' 中文简历</a><i></i>'+linkedin.replace('领英','LinkedIn')+'</div></section><img class="intro-photo" alt="Cynthia Xi Cheng" width="532" height="696" src="/v10/assets/cynthia-portrait-sky-blue.png"></div><section class="history"><div class="framehead"><h2>Project timeline</h2><div><button class="round" aria-label="Previous project">←</button><button class="round" aria-label="Next project">→</button></div></div><div class="strip" tabindex="0" aria-label="Drag left or right to explore projects">'+order.map(folder).join('')+'</div><input type="range" class="scrub" aria-label="Scroll projects" min="0" max="1000" value="0"></section></div>'
 }
-function about(){return '<section class="essay"><figure class="desk" aria-label="在窗户上左右移动，改变天空的颜色"><figcaption class="window-cue"><span>鼠标放这里</span><svg class="cue-side" viewBox="0 0 128 76" aria-hidden="true" focusable="false"><path class="cue-line" d="M124 7 C115 34 77 61 62 41 C47 21 82 13 77 41 C73 67 33 73 6 58"/><path class="cue-head" d="M13 70 Q8 63 6 58 Q13 56 21 56"/></svg><svg class="cue-above" viewBox="0 0 116 62" aria-hidden="true" focusable="false"><path class="cue-line" d="M104 5 C98 28 65 48 54 32 C42 14 70 9 68 27 C65 49 23 19 6 56"/><path class="cue-head" d="M4 43 Q4 50 6 56 Q13 53 19 49"/></svg></figcaption><img src="/v10/assets/68ab9a0fbb05ffcce400ea372a0e7c194a19e8a1.gif" alt="Cynthia typing at her desk" draggable="false"></figure><h1>你好，我是程曦</h1><p>我是个交互设计师。我做过游戏、增强现实应用和互动装置，也一直对人机交互的新玩法着迷。比如，走近一面墙，墙上的画就跟着你的脚步动起来。碰到这样的作品，我大概会来回走上十趟。</p><h2>我的工作，有时是让按钮消失</h2><p>我偏爱情感化设计，希望即使在 UI 层，也能延续游戏的氛围与情绪，让玩家更沉浸其中。我希望交互足够直觉：不用任何额外教导，玩家也知道功能该怎么用；而在每个体验阶段，玩家最想使用的功能，都恰好在伸手就能够到的地方。</p><p>至于我觉得「伸手就够得着」的地方，玩家是不是也这么想？这就得请他们来试了。做玩家测试时，我得忍住不说「点这里」。每次这句话到了嘴边，我就知道，那个按钮还得再改改。</p><h2>能上手试的，就先做出来</h2><p>我会用 UE4、UE5 和 Unity，也会用 UMG、Blueprint、SGUI 直接搭可操作的原型。一个操作到底顺不顺手，大家轮流玩一遍，往往比我讲十分钟更有用。</p><p>我也喜欢把团队反复遇到的问题整理成设计框架和规范，搭组件库、理工作流。比如同一个菜单，换成手柄怎么选？切到另一种语言，按钮里的字还放得下吗？这些事早点想清楚，大家就能多留点时间琢磨游戏怎么更好玩。</p><p>我希望做出来的游戏有趣、顺手，还能让人记住几个心动的瞬间。</p><h2>下班以后，也在玩</h2><p>我爱玩 RPG、开放世界、解谜、SOC 和模拟类游戏。碰上没见过的新玩法，我尤其容易把「就试五分钟」玩成「怎么天亮了」。</p><p>我也喜欢听音乐、画插画、看音乐剧和舞台剧，还喜欢去旅行。家里还有两只猫。如果让它们参加可用性测试，我猜第一轮反馈会很直接：键盘挺舒服，人可以挪一挪。<img class="keyboard-cats" src="/v10/assets/4254c07a04a2f610646bd3728cceda5067cafa66.webp" alt="一只黑白猫和一只豹纹猫在一起敲键盘"></p>'+social+'</section>'}
+function about(){return '<section class="essay"><figure class="desk" aria-label="在窗户上左右移动，改变天空的颜色"><figcaption class="window-cue"><span>鼠标放这里</span><svg class="cue-side" viewBox="0 0 128 76" aria-hidden="true" focusable="false"><path class="cue-line" d="M124 7 C115 34 77 61 62 41 C47 21 82 13 77 41 C73 67 33 73 6 58"/><path class="cue-head" d="M13 70 Q8 63 6 58 Q13 56 21 56"/></svg></figcaption><img src="/v10/assets/68ab9a0fbb05ffcce400ea372a0e7c194a19e8a1.gif" alt="Cynthia typing at her desk" draggable="false"></figure><h1>你好，我是程曦</h1><p>我是个交互设计师。我做过游戏、增强现实应用和互动装置，也一直对人机交互的新玩法着迷。比如，走近一面墙，墙上的画就跟着你的脚步动起来。碰到这样的作品，我大概会来回走上十趟。</p><h2>我的工作，有时是让按钮消失</h2><p>我偏爱情感化设计，希望即使在 UI 层，也能延续游戏的氛围与情绪，让玩家更沉浸其中。我希望交互足够直觉：不用任何额外教导，玩家也知道功能该怎么用；而在每个体验阶段，玩家最想使用的功能，都恰好在伸手就能够到的地方。</p><p>至于我觉得「伸手就够得着」的地方，玩家是不是也这么想？这就得请他们来试了。做玩家测试时，我得忍住不说「点这里」。每次这句话到了嘴边，我就知道，那个按钮还得再改改。</p><h2>能上手试的，就先做出来</h2><p>我会用 UE4、UE5 和 Unity，也会用 UMG、Blueprint、SGUI 直接搭可操作的原型。一个操作到底顺不顺手，大家轮流玩一遍，往往比我讲十分钟更有用。</p><p>我也喜欢把团队反复遇到的问题整理成设计框架和规范，搭组件库、理工作流。比如同一个菜单，换成手柄怎么选？切到另一种语言，按钮里的字还放得下吗？这些事早点想清楚，大家就能多留点时间琢磨游戏怎么更好玩。</p><p>我希望做出来的游戏有趣、顺手，还能让人记住几个心动的瞬间。</p><h2>下班以后，也在玩</h2><p>我爱玩 RPG、开放世界、解谜、SOC 和模拟类游戏。碰上没见过的新玩法，我尤其容易把「就试五分钟」玩成「怎么天亮了」。</p><p>我也喜欢听音乐、画插画、看音乐剧和舞台剧，还喜欢去旅行。家里还有两只猫。如果让它们参加可用性测试，我猜第一轮反馈会很直接：键盘挺舒服，人可以挪一挪。<img class="keyboard-cats" src="/v10/assets/4254c07a04a2f610646bd3728cceda5067cafa66.webp" alt="一只黑白猫和一只豹纹猫在一起敲键盘"></p>'+social+'</section>'}
 const catalogCrops={"3": "/v10/assets/e91a29f43d900432db155dc86e89f3f58912610f.jpeg", "5": "/v10/assets/29cd4ccd9f61bb74480691a27bda88fa625f1150.png", "9": "/v10/assets/e3759cf84a5ad63d891ae56c54320fb4e460a146.png", "11": "/v10/assets/0151f2d4bb693a4dbdd9f66850a4203e7523be03.jpeg"};
 function piece(i,small=false){
  const d=projects[i],crop=small&&catalogCrops[i],wide=small&&[4,6,7,8,10].includes(i);
