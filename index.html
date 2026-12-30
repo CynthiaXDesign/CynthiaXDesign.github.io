@@ -203,6 +203,173 @@ html[lang="en"] body:has(#chapDock) .overview h1 span{display:none}
  body nav>a,body header nav>a{padding:6px 5px}
 }
 </style>
+<style id="resume-derived-palette">
+/* Portfolio / resume-derived palette for all portfolio routes.
+   Exact resume accents: #E5A05A, #275B7A. Portrait highlight sample: #8BC4D3. */
+:root{
+  --sky:#8BC4D3;--sky-light:#E8F5F7;--ink-blue:#275B7A;--blue-button:#173C52;
+  --orange:#E5A05A;--orange-light:#FCF2E6;--orange-ink:#A5632D;--orange-button:#563016;
+  --text:#343A40;--muted:#69727A;
+}
+body:has(.intro){background:#fff;color:var(--text)}
+body nav,body:has(.intro) nav{padding-block:clamp(28px,5vh,58px) clamp(42px,6vh,68px);gap:10px}
+body nav>a{color:var(--ink-blue);font-weight:500;height:42px;padding:8px 13px;border-radius:999px;transition:background .18s,border-color .18s}
+body nav>a.active{background:var(--sky-light);border-color:#CFE8ED;box-shadow:none;color:var(--ink-blue);font-weight:650}
+body nav>a:hover{background:#F0F8FA;border-color:#D9EBEF;box-shadow:none}
+body nav .site-language-switch{border-color:#DCE8ED;background:#F9FCFD;box-shadow:none;}
+body nav .site-language-switch button{color:var(--ink-blue)}
+body nav .site-language-switch button[aria-pressed="true"]{background:var(--ink-blue);color:#fff}
+body nav .site-language-switch button:not([aria-pressed="true"]):hover{background:var(--sky-light);color:var(--ink-blue)}
+body a:focus-visible,body button:focus-visible,body input:focus-visible{outline:2px solid var(--orange-ink);outline-offset:4px}
+body:has(.intro) .intro .bio{max-width:610px}
+body:has(.intro) .intro .hello{margin:0 0 25px;align-items:start}
+body:has(.intro) .intro .hello h1{color:var(--ink-blue);font-size:clamp(34px,4.4vw,45px);font-weight:650;line-height:1.16;letter-spacing:-.052em;margin:0}
+body:has(.intro) .intro .hello h1 span{color:var(--orange-ink);font-size:18px;font-weight:560;letter-spacing:-.01em;line-height:1.7}
+body:has(.intro) .bio p{font-size:16px;line-height:1.72;letter-spacing:-.005em;color:#414A50;margin:0 0 14px;max-width:60ch}
+body:has(.intro) .bio p b{color:var(--ink-blue);font-weight:650}
+
+:is(body:has(.intro) .intro, body:has(.essay) .essay) .social{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;margin:24px 0 0;font-size:13px;color:var(--ink-blue)}
+:is(body:has(.intro) .intro, body:has(.essay) .essay) .social a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;font-size:13px;letter-spacing:0;font-weight:560;text-decoration:none;transition:background .18s,box-shadow .18s,transform .18s}
+:is(body:has(.intro) .intro, body:has(.essay) .essay) .social a[download]{padding:10px 17px;border-radius:10px;color:var(--blue-button);background:var(--sky);box-shadow:inset 0 0 0 1px #7BB6C7}
+:is(body:has(.intro) .intro, body:has(.essay) .essay) .social a[download]:hover{background:#9CD0DE;transform:translateY(-1px);box-shadow:0 3px 10px #275B7A16}
+:is(body:has(.intro) .intro, body:has(.essay) .essay) .social a[download]:nth-of-type(2){background:var(--orange);color:var(--orange-button);box-shadow:inset 0 0 0 1px #D99049}
+:is(body:has(.intro) .intro, body:has(.essay) .essay) .social a[download]:nth-of-type(2):hover{background:#EBB27A;box-shadow:0 3px 10px #A5632D17}
+:is(body:has(.intro) .intro, body:has(.essay) .essay) .social a[download] svg{width:17px;height:17px;stroke-width:1.85}
+:is(body:has(.intro) .intro, body:has(.essay) .essay) .social i{height:23px;border-left-color:#D9E7EB;margin:0 2px}
+:is(body:has(.intro) .intro, body:has(.essay) .essay) .social a:not([download]){min-height:40px;padding:5px 4px;color:var(--ink-blue)}
+:is(body:has(.intro) .intro, body:has(.essay) .essay) .social a:not([download]):hover{text-decoration:underline;text-underline-offset:4px}
+body:has(.intro) .history{margin:clamp(48px,7vh,76px) 0 50px}
+body:has(.intro) .history .framehead{padding-top:24px;border-top:1px solid #E5F0F2;margin-bottom:19px}
+body:has(.intro) .history .framehead h2{display:flex;align-items:center;gap:10px;color:var(--ink-blue);font-size:22px;font-weight:650;letter-spacing:-.025em}
+body:has(.intro) .history .framehead h2:before{content:"";width:4px;height:21px;background:var(--orange);border-radius:4px;display:block}
+body:has(.intro) .history .framehead button{height:36px;width:36px;color:var(--ink-blue);background:#F4FAFB;border:1px solid #DCECEF;box-shadow:none;font-size:16px}
+body:has(.intro) .history .framehead button:hover:not(:disabled){background:var(--sky);border-color:var(--sky);color:var(--blue-button)}
+body:has(.intro) .history .framehead button:disabled{opacity:.45;color:#6790A2}
+body:has(.intro) .history .folder{font-weight:560;color:var(--ink-blue)}
+body:has(.intro) .history .folder:hover{color:var(--orange-ink)}
+body:has(.intro) .history .era time{color:#657982}
+body:has(.intro) .history .era:before{border-top-color:#CBDDE2;background:repeating-linear-gradient(90deg,#CBDDE2 0 1px,transparent 1px 12.5%) top left/100% 8px no-repeat}
+body:has(.intro) .history .scrub{background:linear-gradient(#CFE4E9,#CFE4E9) center/100% 2px no-repeat}
+body:has(.intro) .history .scrub::-webkit-slider-thumb{border:1px solid #6FAEBF;background:#DFF1F5;box-shadow:0 1px 3px #275B7A20}
+body:has(.intro) .history .scrub::-moz-range-thumb{border:1px solid #6FAEBF;background:#DFF1F5;box-shadow:0 1px 3px #275B7A20}
+body:has(.intro) .history .scrub:active::-webkit-slider-thumb{background:var(--sky)}
+body:has(.intro) .history .scrub:active::-moz-range-thumb{background:var(--sky)}
+@media(max-width:740px){
+  body nav,body:has(.intro) nav{padding-block:26px 39px;gap:4px}
+  body nav>a{height:39px;font-size:14px;padding:6px 8px;gap:4px}
+
+  body:has(.intro) .intro .hello h1{font-size:clamp(31px,5vw,39px)}
+  body:has(.intro) .intro .hello h1 span{font-size:16px}
+  body:has(.intro) .intro .bio p{font-size:15px;line-height:1.66}
+  :is(body:has(.intro) .intro, body:has(.essay) .essay) .social a[download]{padding:9px 12px;min-height:40px}
+  body:has(.intro) .history .framehead h2{font-size:19px}
+}
+@media(max-width:600px){
+
+  body:has(.intro) .intro .hello{margin:0 0 17px;align-items:center}
+  body:has(.intro) .intro .hello h1{font-size:clamp(30px,7vw,39px)}
+  :is(body:has(.intro) .intro, body:has(.essay) .essay) .social{gap:9px 10px;margin-top:22px}
+  body:has(.intro) .history{margin-top:42px}
+  body:has(.intro) .history .framehead{padding-top:20px}
+}
+@media(max-width:355px){body nav>a{padding:6px 5px;font-size:13px}:is(body:has(.intro) .intro, body:has(.essay) .essay) .social i{display:none}}
+@media(prefers-reduced-motion:reduce){:is(body:has(.intro) .intro, body:has(.essay) .essay) .social a{transition:none;transform:none}}
+
+/* Shared typography and primary actions across the active V10 site. */
+body .catalog h2,body .framehead h1,body .framehead h2,
+body .essay h1,body .essay h2,body .case-header h1,
+body .source-story h1,body .source-story h2,body .source-story h3,body .source-story h4{
+ color:var(--ink-blue);
+}
+body .catalog h2,body .essay h2,body .source-story h2{
+ border-left:4px solid var(--orange);
+ padding-left:12px;
+}
+body .catalog h2{font-weight:650;letter-spacing:-.025em}
+body .catalog .piece strong{color:var(--ink-blue)}
+body .catalog .piece:hover strong{color:var(--orange-ink)}
+body .catalog .piece strong:after{color:var(--orange-ink)}
+body .catalog .piece small,body .case-header .muted{color:#657982}
+body .catalog .piece:focus-visible{outline:2px solid var(--orange-ink);outline-offset:5px;border-radius:12px}
+body .essay h1{font-weight:650;letter-spacing:-.035em}
+body .essay h2{letter-spacing:-.02em}
+body .essay p a,body .source-story p a,body .source-story .prototype-link{color:var(--ink-blue);text-decoration-color:#8BC4D3;text-underline-offset:4px}
+body .essay p a:hover,body .source-story p a:hover,body .source-story .prototype-link:hover{color:var(--orange-ink)}
+body .case-back a,body .case-end a{color:var(--ink-blue)}
+body .case-back a:hover,body .case-end a:hover{color:var(--orange-ink)}
+body .case-end{border-color:#E2EEF0}
+body .case-end a:last-child{display:inline-flex;align-items:center;gap:8px;background:var(--sky-light);border:1px solid #CEE5EA;color:var(--ink-blue);padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:550}
+body .case-end a:last-child:hover{background:var(--sky);color:var(--blue-button)}
+body .source-story .case-category{color:var(--orange-ink)}
+body .source-story .source-section+.source-section,body .source-story .case-block+.case-block,body .source-story .case-meta{border-color:#E2EEF0}
+body .source-story .w-tab-menu{background:var(--sky-light);border-color:#CEE5EA}
+body .source-story .w-tab-menu button:is([aria-pressed="true"],:hover){background:#fff;border-color:#9DCDD8}
+body dialog button.round{background:var(--sky-light);color:var(--ink-blue);border-color:#CEE5EA}
+
+/* Infinity Nikki is rendered from its own case template. Apply the same tokens there,
+   retaining the project's original diagrams, photos, videos, fonts and geometry. */
+body:has(#chapDock) header nav{padding-block:clamp(28px,5vh,58px) clamp(42px,6vh,68px);gap:10px}
+body:has(#chapDock) header nav>a{color:var(--ink-blue);font-weight:500;height:42px;padding:8px 13px;border-radius:999px;transition:background .18s,border-color .18s}
+body:has(#chapDock) header nav>a:is(.active,:hover){background:var(--sky-light);border-color:#CFE8ED;box-shadow:none;color:var(--ink-blue)}
+body:has(#chapDock) header nav>a.active{font-weight:650}
+body:has(#chapDock) nav .site-language-switch{background:#F9FCFD;border-color:#DCE8ED;box-shadow:none}
+body:has(#chapDock) .overview h1,body:has(#chapDock) .overview h2,body:has(#chapDock) .overview .stats strong,
+body:has(#chapDock) main section h2,body:has(#chapDock) main section h3,body:has(#chapDock) main section h4{
+ color:var(--ink-blue)
+}
+body:has(#chapDock) .overview .role{color:var(--ink-blue)}
+body:has(#chapDock) .overview .kicker{color:var(--orange-ink)}
+body:has(#chapDock) .overview .minor{border-left:4px solid var(--orange);padding-left:11px}
+body:has(#chapDock) .overview .minor em{color:var(--orange-ink)}
+body:has(#chapDock) .industry .press b{color:var(--ink-blue)}
+body:has(#chapDock) main section{--tone:var(--ink-blue)!important}
+body:has(#chapDock) main section .chapter span,body:has(#chapDock) main h3 small,body:has(#chapDock) main h4 small{color:var(--orange-ink)}
+body:has(#chapDock) main section .chapter h2{border-left:4px solid var(--orange);padding-left:13px}
+body:has(#chapDock) main section+section,body:has(#chapDock) main footer{border-color:#E2EEF0}
+body:has(#chapDock) #ux .tabs{background:var(--sky-light);border-color:#CEE5EA}
+body:has(#chapDock) #ux .tabs button{color:var(--ink-blue)}
+body:has(#chapDock) #ux .tabs button:not([aria-pressed=true]):hover{background:#fff}
+body:has(#chapDock) #ux .tabs [aria-pressed=true]{background:var(--sky);color:var(--blue-button);box-shadow:inset 0 0 0 1px #7BB6C7,0 2px 4px #275B7A13}
+body:has(#chapDock) .scene-picks button{background:var(--orange-light);color:var(--orange-button)}
+body:has(#chapDock) .scene-picks [aria-pressed=true]{background:var(--orange);color:var(--orange-button)}
+body:has(#chapDock) .scene-picks button:not([aria-pressed=true]):hover{background:#F1C69C}
+body:has(#chapDock) .view:after{background:var(--ink-blue)}
+body:has(#chapDock) .view:hover:after{background:var(--orange-ink)}
+body:has(#chapDock) main a.remote,body:has(#chapDock) main footer a,body:has(#chapDock) main figcaption a,body:has(#chapDock) .case-back a{color:var(--ink-blue)}
+body:has(#chapDock) main a.remote:hover,body:has(#chapDock) main footer a:hover,body:has(#chapDock) main figcaption a:hover,body:has(#chapDock) .case-back a:hover{color:var(--orange-ink)}
+body:has(#chapDock) #chapDock button{color:var(--ink-blue);background:#E8F5F7F5;border-color:#C6E1E7;box-shadow:0 4px 18px #275B7A20}
+body:has(#chapDock) #chapLinks{border-color:#DCECEF;box-shadow:0 4px 18px #275B7A18}
+body:has(#chapDock) #chapLinks span{color:var(--orange-ink)}
+body:has(#chapDock) #chapLinks a:is(:hover,:focus-visible,[aria-current]){background:var(--sky-light);color:var(--ink-blue)}
+body:has(#chapDock) dialog button{background:var(--sky-light);color:var(--ink-blue)}
+/* Cross-platform explanatory panels inherit the palette; colored content graphics are untouched. */
+body:has(#chapDock) .cross{background:var(--orange-light)}
+body:has(#chapDock) .cross .common{background:var(--ink-blue);color:#fff}
+body:has(#chapDock) .cross .devices div:before{border-color:#DDB281}
+body:has(#chapDock) .cross .devices svg{color:var(--orange-ink)}
+body:has(#chapDock) .teamviz{background:var(--sky-light)}
+body:has(#chapDock) .teamviz strong{color:var(--ink-blue)}
+body:has(#chapDock) .teamviz small{border-color:#CDE4EA}
+@media(max-width:740px){
+ body:has(#chapDock) header nav{padding-block:26px 39px;gap:4px}
+ body:has(#chapDock) header nav>a{height:39px;font-size:14px;padding:6px 8px;gap:4px}
+}
+@media(max-width:355px){
+ body:has(#chapDock) header nav>a{padding:6px 5px;font-size:13px}
+}
+body nav .site-language-switch button:focus-visible{outline-color:var(--orange-ink)}
+@media(max-width:480px){
+ body nav,body:has(#chapDock) header nav{gap:3px}
+ body nav>a,body nav>a:first-child,body:has(#chapDock) header nav>a{padding:6px 5px;gap:3px}
+}
+@media(max-width:400px){
+ body nav>a svg,body:has(#chapDock) header nav>a svg{display:none}
+}
+@media(max-width:380px){
+ body :is(.intro,.essay) .social i{display:none}
+ body :is(.intro,.essay) .social a[download]{padding-inline:9px}
+}
+</style>
 <script id="site-language-script">(()=>{
 'use strict';
 // The Chinese source remains canonical. Only text nodes and accessible labels are localized.
@@ -307,10 +474,10 @@ const root='https://cynthiaxdesign.github.io/';
 const icons=['M3 10 12 2l9 8v10h-6v-6H9v6H3Z','M2 12 15 4l7 4-13 8-7-4v5l7 4 13-8V8M9 16v5M7 10l6 3M12 7l6 3','M6 2h14l-3 20H3ZM9 7h7M8 11h5','M2 19v-2a10 10 0 0 1 20 0v2ZM7 18q0-14 5-11 5 1 5 11M2 15h20','M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5','M5 10V7a7 7 0 0 1 14 0v3M3 10h18v12H3ZM12 15v2','M3 5h18v14H3ZM3 5l9 8 9-8'];
 const icon=i=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[i]+'"/></svg>';
 const nav=document.querySelector('nav'),main=document.querySelector('main'),dialog=document.querySelector('dialog');
-const colors=['#f28d38','#f28d38','#f28d38','#9933dd','#0fa778','#3673ed','#f57547','#41bca1','#8253ed','#fd5049','#27a3df','#f29c22'];
+const colors=['#E5A05A','#E5A05A','#E5A05A','#9933dd','#0fa778','#3673ed','#f57547','#41bca1','#8253ed','#fd5049','#27a3df','#f29c22'];
 const order=[0,1,2,8,7,11,6,9,10,4,3,5],catalogOrder=[0,1,2,5,8,7,6,9,10,11,4,3];
 const email='<a href="mailto:cynthia.cheng625@gmail.com">'+icon(6)+' 邮件</a>',linkedin='<a href="https://www.linkedin.com/in/cynthia-xi-cheng/">领英</a>';
-const social='<div class="social"><a href="'+root+'documents/Cynthia_Cheng_English_Resume.pdf?v=2b072bcc" download="Cynthia_Cheng_English_Resume.pdf">'+icon(4)+' 英文简历</a><i></i><a href="'+root+'documents/程曦_中文简历.pdf?v=02649cfd" download="程曦_中文简历.pdf">'+icon(4)+' 中文简历</a>'+linkedin+'</div>';
+const social='<div class="social"><a href="'+root+'documents/Cynthia_Cheng_English_Resume.pdf?v=2b072bcc" download="Cynthia_Cheng_English_Resume.pdf">'+icon(4)+' 英文简历</a><a href="'+root+'documents/程曦_中文简历.pdf?v=02649cfd" download="程曦_中文简历.pdf">'+icon(4)+' 中文简历</a><i></i>'+linkedin+'</div>';
 const avatar='<img class="avatar" alt="程曦" src="'+root+'v10/assets/cynthia-portrait-sky-blue.png">';
 const link=i=>i===0?'#work-0':'#work-'+i;
 const names=projects.map(p=>p.name);
@@ -323,7 +490,7 @@ function folder(i){
  return '<div class="era" style="--c:'+colors[i]+'"><time>'+dates[i]+'</time><a draggable="false" class="folder" href="'+link(i)+'"><span class="file"><span class="rear"></span>'+cards+'<span class="front">'+(i<3?padIcon:'')+'</span></span><span>'+names[i]+'</span></a></div>'
 }
 function home(){
- return '<div lang="en"><div class="intro"><section class="bio"><div class="hello"><h1><span>Hi, I&#39;m</span><br>Cynthia Xi Cheng</h1></div><p>I&#39;m a <b>User Experience Designer</b> who makes complex things feel simple, intuitive, and a little more human.</p><p>I spend a lot of time designing things that I hope players never have to think about. Ironically, being unnoticed is part of the job. I want players to get lost in the game, not in its menus. And when they do interact with the UI, it should feel like part of the fun.</p><div class="social">'+linkedin.replace('领英','LinkedIn')+'<i></i><a href="'+root+'documents/Cynthia_Cheng_English_Resume.pdf?v=2b072bcc" download="Cynthia_Cheng_English_Resume.pdf">'+icon(4)+' Resume</a><a href="'+root+'documents/程曦_中文简历.pdf?v=02649cfd" download="程曦_中文简历.pdf">'+icon(4)+' 中文简历</a></div></section><img class="intro-photo" alt="Cynthia Xi Cheng" width="532" height="696" src="/v10/assets/cynthia-portrait-sky-blue.png"></div><section class="history"><div class="framehead"><h2>Project timeline</h2><div><button class="round" aria-label="Previous project">←</button><button class="round" aria-label="Next project">→</button></div></div><div class="strip" tabindex="0" aria-label="Drag left or right to explore projects">'+order.map(folder).join('')+'</div><input type="range" class="scrub" aria-label="Scroll projects" min="0" max="1000" value="0"></section></div>'
+ return '<div lang="en"><div class="intro"><section class="bio"><div class="hello"><h1><span>Hi, I&#39;m</span><br>Cynthia Xi Cheng</h1></div><p>I&#39;m a <b>User Experience Designer</b> who makes complex things feel simple, intuitive, and a little more human.</p><p>I spend a lot of time designing things that I hope players never have to think about. Ironically, being unnoticed is part of the job. I want players to get lost in the game, not in its menus. And when they do interact with the UI, it should feel like part of the fun.</p><div class="social"><a href="'+root+'documents/Cynthia_Cheng_English_Resume.pdf?v=2b072bcc" download="Cynthia_Cheng_English_Resume.pdf">'+icon(4)+' Resume</a><a href="'+root+'documents/程曦_中文简历.pdf?v=02649cfd" download="程曦_中文简历.pdf">'+icon(4)+' 中文简历</a><i></i>'+linkedin.replace('领英','LinkedIn')+'</div></section><img class="intro-photo" alt="Cynthia Xi Cheng" width="532" height="696" src="/v10/assets/cynthia-portrait-sky-blue.png"></div><section class="history"><div class="framehead"><h2>Project timeline</h2><div><button class="round" aria-label="Previous project">←</button><button class="round" aria-label="Next project">→</button></div></div><div class="strip" tabindex="0" aria-label="Drag left or right to explore projects">'+order.map(folder).join('')+'</div><input type="range" class="scrub" aria-label="Scroll projects" min="0" max="1000" value="0"></section></div>'
 }
 function about(){return '<section class="essay"><figure class="desk" aria-label="Move across the window to change the sky"><img src="/v10/assets/68ab9a0fbb05ffcce400ea372a0e7c194a19e8a1.gif" alt="Cynthia typing at her desk" draggable="false"></figure><h1>你好，我是程曦</h1><p>我是个交互设计师。我做过游戏、增强现实应用和互动装置，也一直对人机交互的新玩法着迷。比如，走近一面墙，墙上的画就跟着你的脚步动起来。碰到这样的作品，我大概会来回走上十趟。</p><h2>我的工作，有时是让按钮消失</h2><p>我偏爱情感化设计，希望即使在 UI 层，也能延续游戏的氛围与情绪，让玩家更沉浸其中。我希望交互足够直觉：不用任何额外教导，玩家也知道功能该怎么用；而在每个体验阶段，玩家最想使用的功能，都恰好在伸手就能够到的地方。</p><p>至于我觉得「伸手就够得着」的地方，玩家是不是也这么想？这就得请他们来试了。做玩家测试时，我得忍住不说「点这里」。每次这句话到了嘴边，我就知道，那个按钮还得再改改。</p><h2>能上手试的，就先做出来</h2><p>我会用 UE4、UE5 和 Unity，也会用 UMG、Blueprint、SGUI 直接搭可操作的原型。一个操作到底顺不顺手，大家轮流玩一遍，往往比我讲十分钟更有用。</p><p>我也喜欢把团队反复遇到的问题整理成设计框架和规范，搭组件库、理工作流。比如同一个菜单，换成手柄怎么选？切到另一种语言，按钮里的字还放得下吗？这些事早点想清楚，大家就能多留点时间琢磨游戏怎么更好玩。</p><p>我希望做出来的游戏有趣、顺手，还能让人记住几个心动的瞬间。</p><h2>下班以后，也在玩</h2><p>我爱玩 RPG、开放世界、解谜、SOC 和模拟类游戏。碰上没见过的新玩法，我尤其容易把「就试五分钟」玩成「怎么天亮了」。</p><p>我也喜欢听音乐、画插画、看音乐剧和舞台剧，还喜欢去旅行。家里还有两只猫。如果让它们参加可用性测试，我猜第一轮反馈会很直接：键盘挺舒服，人可以挪一挪。<img class="keyboard-cats" src="/v10/assets/4254c07a04a2f610646bd3728cceda5067cafa66.webp" alt="一只黑白猫和一只豹纹猫在一起敲键盘"></p>'+social+'</section>'}
 const catalogCrops={"3": "/v10/assets/e91a29f43d900432db155dc86e89f3f58912610f.jpeg", "5": "/v10/assets/29cd4ccd9f61bb74480691a27bda88fa625f1150.png", "9": "/v10/assets/e3759cf84a5ad63d891ae56c54320fb4e460a146.png", "11": "/v10/assets/0151f2d4bb693a4dbdd9f66850a4203e7523be03.jpeg"};
